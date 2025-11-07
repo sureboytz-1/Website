@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard | Sureboy Tech Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar card">
+      <div class="side-brand">
+        <div class="logo">ST</div>
+        <div>
+          <h3>Sureboy Tech</h3>
+          <p id="sideTag" class="muted">Your Hub for Smart Digital Solutions</p>
+        </div>
+      </div>
+
+      <nav class="side-menu">
+        <a data-page="home" class="active">🏠 Home</a>
+        <a data-page="updates">🧠 Tech Updates</a>
+        <a data-page="projects">🗂 Projects</a>
+        <a data-page="contact">📞 Contact</a>
+        <a data-page="social">🌐 Social Media</a>
+        <a data-page="admin" id="adminLink">⚙️ Admin Panel</a>
+      </nav>
+
+      <div class="side-foot">
+        <div id="userBadge" class="user-badge">
+          <img id="userPic" src="assets/img/sureboy.jpg" alt="user"/>
+          <div>
+            <div id="userName">Guest</div>
+            <div id="userEmail" class="muted">Not logged in</div>
+          </div>
+        </div>
+        <button id="logoutBtn" class="btn outline">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="main-top card">
+        <h2 id="pageTitle">Home</h2>
+        <div class="main-actions" id="mainActions"></div>
+      </header>
+
+      <section id="pageContent" class="card content-area">
+        <!-- dynamic content injected here -->
+      </section>
+    </main>
+  </div>
+
+  <!-- modal add/edit -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <h3 id="modalTitle">Add Post</h3>
+      <label>Title</label>
+      <input id="postTitle">
+      <label>Summary</label>
+      <input id="postSummary">
+      <label>Content</label>
+      <textarea id="postContent"></textarea>
+      <label>Image URL (optional)</label>
+      <input id="postImage">
+      <div class="row-between">
+        <button id="savePost" class="btn">Save</button>
+        <button id="closeModal" class="btn outline">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // dashboard boot
+    document.addEventListener('DOMContentLoaded', function(){
+      if(!window.AppAuth){ alert('App scripts missing'); return; }
+      AppAuth.ensureSession();
+      Dashboard.init();
+    });
+  </script>
+</body>
+</html>

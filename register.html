@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Register | Sureboy Tech Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar small">
+    <div class="brand">
+      <div class="logo">ST</div>
+      <div>
+        <h1>Sureboy Tech Portal</h1>
+        <p class="tag">Your Hub for Smart Digital Solutions</p>
+      </div>
+    </div>
+    <nav class="nav-right">
+      <a href="index.html" class="btn outline">Home</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card form-card">
+      <h2>Jisajili</h2>
+      <form id="registerForm">
+        <label for="fullName">Jina Kamili</label>
+        <input id="fullName" type="text" required>
+
+        <label for="regEmail">Email</label>
+        <input id="regEmail" type="email" required>
+
+        <label for="regUser">Username</label>
+        <input id="regUser" type="text" required>
+
+        <label for="regPass">Password</label>
+        <input id="regPass" type="password" required>
+
+        <label for="regPass2">Confirm Password</label>
+        <input id="regPass2" type="password" required>
+
+        <button class="btn full">Jisajili</button>
+      </form>
+      <p id="regMsg" class="muted"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const username = document.getElementById('regUser').value.trim();
+      const pass = document.getElementById('regPass').value;
+      const pass2 = document.getElementById('regPass2').value;
+      const msg = document.getElementById('regMsg');
+
+      if(pass !== pass2){ msg.textContent = 'Passwords hazilingani.'; return; }
+      const ok = window.AppAuth && AppAuth.register({name,email,username,pass});
+      if(ok.success){
+        msg.textContent = 'Umefanikiwa kujisajili. Tafadhali ingia.';
+        setTimeout(()=> location.href = 'login.html', 900);
+      } else msg.textContent = ok.msg;
+    });
+  </script>
+</body>
+</html>

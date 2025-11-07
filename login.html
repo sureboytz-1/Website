@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login | Sureboy Tech Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar small">
+    <div class="brand">
+      <div class="logo">ST</div>
+      <div>
+        <h1>Sureboy Tech Portal</h1>
+        <p class="tag">Your Hub for Smart Digital Solutions</p>
+      </div>
+    </div>
+    <nav class="nav-right">
+      <a href="index.html" class="btn outline">Home</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card form-card">
+      <h2>Ingia</h2>
+      <form id="loginForm">
+        <label for="loginId">Email or Username</label>
+        <input id="loginId" type="text" placeholder="Email au Username" required>
+
+        <label for="loginPass">Password</label>
+        <input id="loginPass" type="password" placeholder="Password" required>
+
+        <div class="row-between">
+          <label><input id="remember" type="checkbox"> Kumbuka</label>
+          <a href="#" id="forgot">Umesahau password?</a>
+        </div>
+
+        <button class="btn full">Ingia</button>
+      </form>
+
+      <p>Huna account? <a href="register.html">Jisajili hapa</a></p>
+      <p id="loginMsg" class="muted"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    // login handling
+    document.getElementById('loginForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const id = document.getElementById('loginId').value.trim();
+      const pass = document.getElementById('loginPass').value;
+      const msg = document.getElementById('loginMsg');
+
+      const ok = window.AppAuth && AppAuth.login(id, pass);
+      if(ok.success){
+        msg.textContent = 'Success! Redirecting to dashboard...';
+        setTimeout(() => location.href = 'dashboard.html', 600);
+      } else {
+        msg.textContent = ok.msg;
+      }
+    });
+  </script>
+</body>
+</html>
